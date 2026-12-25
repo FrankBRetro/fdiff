@@ -1,0 +1,50 @@
+; FDiff is a SpIDE project
+project "FDiff"
+version "1.0"
+type c
+forms 1
+kind form
+multitask 1
+init start
+file "MAIN.FRM"
+file "FOLDERS.FRM"
+file "ABOUT.FRM"
+file "MAIN.C"
+file "FOLDERS.C"
+file "DIFF.C"
+file "PORT.C"
+menu "File"
+ item "Two files...\t^O" click=m_open
+ item "Two folders...\t^F" click=m_folders
+ item "Read again\t^R" click=m_again
+ item "Swap sides" click=m_swap
+ line
+ item "Save\t^S" click=m_save_all
+ item "Save the left one" disabled click=m_save_left
+ item "Save the right one" disabled click=m_save_right
+ item "Save a patch..." click=m_patch
+ line
+ item "Quit\t^Q" click=m_quit
+menu "Edit"
+ item "Undo\t^Z" disabled click=m_undo
+ line
+ item "Take to the left\t^L" click=m_left
+ item "Take to the right\t^T" click=m_right
+ item "All to the left" click=m_all_left
+ item "All to the right" click=m_all_right
+ line
+ item "Copy the patch\t^C" click=m_copy
+ item "Edit the left one" click=m_edit_left
+ item "Edit the right one" click=m_edit_right
+menu "View"
+ item "Next difference\t^N" click=m_next
+ item "The one before\t^P" click=m_previous
+ item "First" click=m_first
+ line
+ item "Only differences\t^D" click=m_only
+ item "Blanks don't count" click=m_spaces
+ item "Capitals don't count" click=m_case
+ item "Empty lines don't count" click=m_empty
+menu "Window"
+ item "Next\t^W" click=win_menu_next
+ item "Theme..." click=theme_choose
